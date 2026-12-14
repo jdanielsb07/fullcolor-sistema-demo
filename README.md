@@ -9,12 +9,14 @@ Sirve para presentarle la idea al dueño y al equipo antes de construir el siste
 
 ## Cómo correrla
 
-Requiere Node 22 y pnpm.
+Requiere Node 22. Con npm:
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
+
+O con pnpm: `pnpm install` y `pnpm dev`.
 
 Abrir http://localhost:3000.
 
