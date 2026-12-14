@@ -1,0 +1,7 @@
+export * from './permisos'
+export * from './usuario'
+export * from './area'
+export * from './cliente'
+export * from './pedido'
+export * from './bitacora'
+export * from './demo'

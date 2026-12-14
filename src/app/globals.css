@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   COLORES DE MARCA — FullColor
+   Se definen UNA sola vez aquí. Valores PROVISIONALES hasta confirmar los oficiales.
+   Para ajustar un color, cambia solo estas tres líneas: todo lo demás se deriva.
+   ========================================================================== */
+:root {
+  --fc-azul: #0057B8;
+  --fc-negro: #111111;
+  --fc-lima: #B5E61D;
+}
+
+@theme inline {
+  /* Marca → clases bg-azul, text-negro, border-lima, etc. */
+  --color-azul: var(--fc-azul);
+  --color-azul-oscuro: color-mix(in srgb, var(--fc-azul) 82%, black);
+  --color-azul-suave: color-mix(in srgb, var(--fc-azul) 9%, white);
+  --color-negro: var(--fc-negro);
+  --color-negro-suave: color-mix(in srgb, var(--fc-negro) 88%, white);
+  --color-lima: var(--fc-lima);
+  --color-lima-suave: color-mix(in srgb, var(--fc-lima) 22%, white);
+  /* El lima sobre blanco se lee mal: para TEXTO lima sobre fondo claro usar esta versión. */
+  --color-lima-texto: color-mix(in srgb, var(--fc-lima) 45%, #1d2b00);
+
+  /* Neutros de la interfaz */
+  --color-fondo: #FFFFFF;
+  --color-superficie: #F6F7F9;
+  --color-borde: #E4E7EC;
+  --color-texto: var(--fc-negro);
+  --color-texto-suave: #5B6170;
+  --color-texto-tenue: #8A90A0;
+
+  /* Estados (semáforo) */
+  --color-peligro: #D92D20;
+  --color-peligro-suave: #FEF0EE;
+  --color-alerta: #B54708;
+  --color-alerta-suave: #FFF6E5;
+
+  /* Tipografía: Barlow para texto, Barlow Semi Condensed para títulos y números */
+  --font-sans: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-barlow-semi), "Barlow Semi Condensed", var(--font-barlow), ui-sans-serif, sans-serif;
+
+  --shadow-suave: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-flotante: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Números alineados en tablas y montos */
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recorte hexagonal para avatares e insignias (motivo gráfico de la marca) */
+.hexagono {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+}
+
+@media print {
+  .no-imprimir {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
