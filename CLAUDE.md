@@ -1,6 +1,7 @@
 # Demo del Sistema FullColor
 
-Lee `BRIEF.md` antes de trabajar: ahí está el alcance, las pantallas y las fases.
+Lee `BRIEF.md` (alcance, pantallas y fases) y `PROGRESO.md` (en qué fase vamos y decisiones tomadas) antes de trabajar.
+Al terminar cada fase, actualiza `PROGRESO.md`.
 Se trabaja **por fases** y se espera la revisión de Daniel al terminar cada una.
 Daniel está aprendiendo a programar: al hacer algo importante, explica brevemente el porqué.
 
