@@ -21,7 +21,7 @@ Bitácora de trabajo entre fases. **Actualizar este archivo al terminar cada fas
 ### Cómo correrla
 `npm install` y `npm run dev` → http://localhost:3000
 
-## Fases 2 a 6 — ✅ construidas juntas (14 dic 2026), pendientes de revisión de Daniel
+## Fases 2 a 6 — ✅ construidas juntas (14 dic 2026), aprobadas por Daniel
 
 Se pidieron todas de una vez para poder probar la demo completa.
 
@@ -65,7 +65,7 @@ Se pidieron todas de una vez para poder probar la demo completa.
 - `DatosDemo` cambió (solicitudes, `generadoEl`): `version` del store subió a 2.
 - Se cambió de pnpm a npm.
 
-## Personas y roles reales del negocio — ✅ (14 dic 2026), pendiente de revisión de Daniel
+## Personas y roles reales del negocio — ✅ (14 dic 2026), aprobado por Daniel
 - Roles de arranque: **Administrador, Atención a cliente, Diseño, Encargado de área, Producción, Contabilidad** (reemplazan a Mostrador, Compras y los tres de Producción).
 - Personas: José (Administrador), Jacky (Atención a cliente + Diseño), Esmeralda (Contabilidad), Samuel (Encargado · Impresión), Mario (Encargado · DTF), Javier (Producción · Impresión), Salvador (Producción · DTF), Daniel (Producción · Láser). Solo nombres de pila, por indicación de Daniel.
 - **Varios roles por persona** (`Usuario.rolIds`). `rolEfectivo()` en `lib/permisos.ts` los combina: permisos sumados, el alcance más amplio, administrador si alguno lo es. En "Usuarios y roles" se agregan/quitan roles y se elige el área de cada persona.
@@ -75,7 +75,7 @@ Se pidieron todas de una vez para poder probar la demo completa.
 - `DatosDemo` cambió (`rolIds`): `version` del store subió a 3.
 - **Por confirmar con Daniel:** Diseño quedó como segundo rol de Jacky; Láser no tiene encargado; Encargado y Producción tienen casi los mismos permisos.
 
-## Productos — ✅ (14 dic 2026), pendiente de revisión de Daniel
+## Productos — ✅ (14 dic 2026), aprobado por Daniel
 - Nueva pantalla **Productos** (`/productos`): lista por área con buscador, precio de lista, forma de cobro y estado.
 - Agregar, modificar (nombre, área, forma de cobro, precio base, tamaños/materiales con factor, acabados con precio extra), **pausar** y eliminar.
 - El catálogo pasó de constante (`data/catalogo.ts`) al store (`datos.productos`) para poder editarse; `data/catalogo.ts` solo trae los de arranque. `version` del store subió a 4.
