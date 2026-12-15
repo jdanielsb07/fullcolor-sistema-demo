@@ -3,6 +3,8 @@ import { AREAS_INICIALES, MAQUINAS_INICIALES, crearMaquila } from './areas'
 import { crearClientes } from './clientes'
 import { NIVELES_INICIALES } from './niveles'
 import { crearPedidos } from './pedidos'
+import { PRODUCTOS_INICIALES } from './catalogo'
+import { crearSolicitudes } from './solicitudes'
 import { ROLES_INICIALES } from './roles'
 import { USUARIOS_INICIALES } from './usuarios'
 
@@ -26,6 +28,8 @@ export const crearDatosDemo = (hoy = new Date()): DatosDemo => {
     pedidos,
     bitacora: eventos,
     niveles,
+    solicitudes: crearSolicitudes(hoy),
+    productos: structuredClone(PRODUCTOS_INICIALES),
   }
 }
 

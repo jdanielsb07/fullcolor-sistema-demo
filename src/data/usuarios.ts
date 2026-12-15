@@ -1,27 +1,28 @@
 import type { Usuario } from '@/types'
 
-// Personas FICTICIAS para la demo (no son empleados reales).
-const u = (id: string, nombre: string, puesto: string, rolId: string, areaId: string | null = null): Usuario => ({
+// Personas de arranque de la demo (lista dada por Daniel). Solo nombres de pila.
+// `areaId`: el área donde trabaja la persona. Con el rol "Producción" o "Encargado de área"
+// es lo que limita qué pedidos ve. 'diseno' marca a quien recibe los pasos de Archivos y Aprobación.
+const u = (id: string, nombre: string, puesto: string, rolIds: string[], areaId: string | null = null): Usuario => ({
   id,
   nombre,
   puesto,
-  rolId,
+  rolIds,
   areaId,
   permisosExtra: {},
   activo: true,
 })
 
 export const USUARIOS_INICIALES: Usuario[] = [
-  u('u-roberto', 'Roberto Salinas', 'Administrador', 'rol-admin'),
-  u('u-ana', 'Ana López', 'Mostrador', 'rol-mostrador'),
-  u('u-luis', 'Luis Hernández', 'Mostrador', 'rol-mostrador'),
-  u('u-mariana', 'Mariana Ruiz', 'Diseño', 'rol-diseno'),
-  u('u-jorge', 'Jorge Ramírez', 'Impresión general', 'rol-prod-impresion', 'impresion'),
-  u('u-carlos', 'Carlos Méndez', 'Impresión general', 'rol-prod-impresion', 'impresion'),
-  u('u-daniela', 'Daniela Torres', 'Operadora DTF', 'rol-prod-dtf', 'dtf'),
-  u('u-fernando', 'Fernando Castillo', 'Operador láser', 'rol-prod-laser', 'laser'),
-  u('u-patricia', 'Patricia Gómez', 'Compras', 'rol-compras'),
+  u('u-jose', 'José', 'Administrador', ['rol-admin']),
+  u('u-jacky', 'Jacky', 'Atención a cliente y diseño', ['rol-atencion', 'rol-diseno'], 'diseno'),
+  u('u-esmeralda', 'Esmeralda', 'Contabilidad', ['rol-contabilidad']),
+  u('u-samuel', 'Samuel', 'Encargado de Impresión', ['rol-encargado'], 'impresion'),
+  u('u-mario', 'Mario', 'Encargado de DTF', ['rol-encargado'], 'dtf'),
+  u('u-javier', 'Javier', 'Producción · Impresión', ['rol-produccion'], 'impresion'),
+  u('u-salvador', 'Salvador', 'Producción · DTF', ['rol-produccion'], 'dtf'),
+  u('u-daniel', 'Daniel', 'Producción · Láser', ['rol-produccion'], 'laser'),
 ]
 
 /** Personas que aparecen primero en el selector "Entrar como" (las del guion de la presentación). */
-export const USUARIOS_DESTACADOS = ['u-roberto', 'u-ana', 'u-mariana', 'u-daniela', 'u-patricia']
+export const USUARIOS_DESTACADOS = ['u-jose', 'u-jacky', 'u-esmeralda', 'u-samuel', 'u-salvador']

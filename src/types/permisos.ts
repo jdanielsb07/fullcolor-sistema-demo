@@ -8,7 +8,9 @@ export type ModuloId =
   | 'pedidos'
   | 'cotizaciones'
   | 'clientes'
+  | 'productos'
   | 'produccion'
+  | 'solicitudes'
   | 'usuarios'
   | 'bitacora'
   // Módulos "próximamente": aparecen en la barra lateral para mostrar el alcance.
@@ -26,9 +28,9 @@ export type MapaPermisos = Partial<Record<ModuloId, PermisosModulo>>
 
 /**
  * Qué pedidos ve un rol:
- * - `todos`: todos los pedidos (Administrador, Mostrador).
- * - `area`: los de su área (Producción DTF solo ve DTF).
- * - `propios`: solo los asignados a la persona (Diseño, Compras).
+ * - `todos`: todos los pedidos (Administrador, Atención a cliente, Contabilidad).
+ * - `area`: los de su área (Producción solo ve lo de su área).
+ * - `propios`: solo los asignados a la persona (Diseño).
  */
 export type AlcancePedidos = 'todos' | 'area' | 'propios'
 
@@ -38,7 +40,10 @@ export type Rol = {
   descripcion: string
   permisos: MapaPermisos
   alcance: AlcancePedidos
-  /** Área a la que se limita el rol cuando `alcance` es `area` (ej. "Producción DTF" → dtf). */
+  /**
+   * Área a la que se limita el rol cuando `alcance` es `area` (ej. "Producción DTF" → dtf).
+   * `null` con alcance `area` = el área de cada persona (un solo rol "Producción" para todas las áreas).
+   */
   areaId: string | null
   /** El rol Administrador no se puede borrar ni quitarle la gestión de roles. */
   esAdministrador: boolean

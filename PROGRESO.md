@@ -21,9 +21,69 @@ Bitácora de trabajo entre fases. **Actualizar este archivo al terminar cada fas
 ### Cómo correrla
 `npm install` y `npm run dev` → http://localhost:3000
 
-## Siguiente: Fase 2 · Pedidos
-Tablero kanban con los 9 estados + "En investigación", los dos candados (sin anticipo no se empieza; sin aprobación no se produce), filtros por área/responsable/fecha, y detalle del pedido con línea de pasos, bitácora, evidencia y orden de trabajo imprimible. Ver sección 6.3 y 6.4 de `BRIEF.md`.
+## Fases 2 a 6 — ✅ construidas juntas (14 dic 2026), pendientes de revisión de Daniel
+
+Se pidieron todas de una vez para poder probar la demo completa.
+
+### Fase 2 · Pedidos
+- Tablero kanban (`/pedidos`) con los 9 pasos + "En investigación"; las tarjetas se **arrastran** a otra columna. Filtros por área, responsable y fecha.
+- **Los dos candados** viven en `validarCambioEstado()` (`lib/flujo.ts`): sin anticipo no pasa a Archivos (salvo exentos) y sin evidencia de aprobación no entra a Producción. Se ven como aviso con candado en el tablero y en el detalle.
+- Detalle (`/pedidos/[id]`): línea de pasos, productos, montos, evidencia de aprobación, historial, registrar anticipo / aprobación, "No aprobó, se corrige", reasignar.
+- Paso 8: al llegar a "Aviso al cliente" sale solo el aviso de WhatsApp (lo registra el "Sistema" en la bitácora). Paso 9: "Entregar y liquidar" cobra el saldo y cierra el pedido.
+- Orden de trabajo imprimible (`/pedidos/[id]/orden`), sin precios a propósito.
+- Las acciones se concentran en `components/pedidos/useAccionesPedido.ts`: regla de `lib/` → cambio en el store → bitácora + aviso.
+
+### Fase 3 · Cotizador y clientes
+- Cotizador (`/cotizaciones/nueva`): catálogo en `data/catalogo.ts` (por m², pieza o millar; tamaños, acabados y descuento por volumen). Cálculo en `lib/cotizador.ts`. Al elegir cliente aplica su descuento y su anticipo (nivel o excepción).
+- "Convertir en pedido" lo crea en Anticipo; "Enviar PDF" muestra la vista previa y el aviso de enviado.
+- Clientes: lista con nivel, condición, total comprado; ficha con historial, condición especial y cambio de nivel (solo Administrador).
+- Sugerencia de nivel (`sugerenciaNivel()` + `REGLAS_SUGERENCIA` en `data/niveles.ts`): CrossBox Zapopan sale sugerido a Frecuente.
+- Beneficios por nivel editables desde Clientes (Administrador).
+
+### Fase 4 · Mis trabajos y producción
+- Mis trabajos: lo asignado a la persona o a su área (`esTrabajoDe()`), agrupado en atrasados / hoy / próximos, con "Tomar trabajo" y avanzar.
+- Producción por área: pendientes, "Tomar trabajo", pasos del área, máquinas con "Registrar lectura", maquila externa y "Agregar área" sin programar.
+
+### Fase 5 · Roles, bitácora, reasignar
+- Personas: cambiar rol, permiso extra por persona, "Reasignar trabajos" cuando alguien falta.
+- Editor de roles: nombre, alcance, área, matriz de módulos × ver/crear/editar/eliminar/montos, duplicar rol.
+- Candados: siempre queda al menos un administrador; el rol Administrador no pierde "Usuarios y roles".
+- Bitácora general con filtros por tipo, persona y texto.
+- Extra del brief: **Solicitudes de compra** (`/solicitudes`): los operadores piden, Compras aprueba o rechaza.
+
+### Fase 6 · Inicio y pulido
+- Panel del Administrador: 6 indicadores, gráfica de ventas cobradas por semana (Recharts) y "Pendientes del día".
+- Buscador de la barra superior conectado (pedidos y clientes, respetando permisos).
+- Aviso si los datos de ejemplo son de otro día, con botón para reiniciar.
+
+### Decisiones tomadas (no estaban en el brief)
+- **Producción** (alcance `area`) solo ve los pedidos de su área que ya están en Producción o Empaque, más lo que tenga a su nombre.
+- **Compras** ya no tiene "Mis trabajos": entra directo a Solicitudes de compra.
+- **Ventas** = dinero cobrado (anticipos + liquidaciones) por fecha de pago.
+- Responsable automático al cambiar de paso (`lib/asignacion.ts`): Archivos/Aprobación → Diseño; Producción → área completa; Empaque → quien produjo; lo demás → quien cotizó.
+- Quien no ve montos ve el historial con las cantidades ocultas (`$ •••`).
+- `DatosDemo` cambió (solicitudes, `generadoEl`): `version` del store subió a 2.
+- Se cambió de pnpm a npm.
+
+## Personas y roles reales del negocio — ✅ (14 dic 2026), pendiente de revisión de Daniel
+- Roles de arranque: **Administrador, Atención a cliente, Diseño, Encargado de área, Producción, Contabilidad** (reemplazan a Mostrador, Compras y los tres de Producción).
+- Personas: José (Administrador), Jacky (Atención a cliente + Diseño), Esmeralda (Contabilidad), Samuel (Encargado · Impresión), Mario (Encargado · DTF), Javier (Producción · Impresión), Salvador (Producción · DTF), Daniel (Producción · Láser). Solo nombres de pila, por indicación de Daniel.
+- **Varios roles por persona** (`Usuario.rolIds`). `rolEfectivo()` en `lib/permisos.ts` los combina: permisos sumados, el alcance más amplio, administrador si alguno lo es. En "Usuarios y roles" se agregan/quitan roles y se elige el área de cada persona.
+- Un rol con alcance `area` y sin área fija usa **el área de cada persona**: un solo rol "Producción" sirve para Impresión, DTF y Láser.
+- Candados nuevos: toda persona conserva al menos un rol; sigue debiendo quedar un administrador.
+- Contabilidad aprueba las solicitudes de compra (antes Compras) y ve el panel de Inicio con montos.
+- `DatosDemo` cambió (`rolIds`): `version` del store subió a 3.
+- **Por confirmar con Daniel:** Diseño quedó como segundo rol de Jacky; Láser no tiene encargado; Encargado y Producción tienen casi los mismos permisos.
+
+## Productos — ✅ (14 dic 2026), pendiente de revisión de Daniel
+- Nueva pantalla **Productos** (`/productos`): lista por área con buscador, precio de lista, forma de cobro y estado.
+- Agregar, modificar (nombre, área, forma de cobro, precio base, tamaños/materiales con factor, acabados con precio extra), **pausar** y eliminar.
+- El catálogo pasó de constante (`data/catalogo.ts`) al store (`datos.productos`) para poder editarse; `data/catalogo.ts` solo trae los de arranque. `version` del store subió a 4.
+- El cotizador solo ofrece productos **activos**. Los pedidos ya hechos no cambian: guardan nombre y precio.
+- Reglas en `lib/productos.ts` (`validarProducto`, `rangoPrecios`, `describirCambiosProducto`); todo cambio queda en la bitácora (filtro "Productos").
+- Permisos: Administrador todo; Atención a cliente y Contabilidad lo ven con precios; Encargado de área lo ve sin precios; Producción no lo ve. Editar exige también ver montos.
 
 ## Pendientes conocidos
-- Buscador de la barra superior: conectar en la Fase 6.
 - Colores oficiales de marca por confirmar.
+- Precios del catálogo, niveles y reglas de sugerencia son de ejemplo.
+- El buscador y el tablero no tienen versión para celular (fuera de alcance: escritorio y tablet).

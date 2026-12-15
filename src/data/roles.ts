@@ -1,14 +1,9 @@
 import type { Rol } from '@/types'
 import { armarPermisos } from '@/lib/permisos'
 
-// Roles de arranque. Las personas se asignan a un rol; los permisos viven en el rol.
-// "Producción" se divide por área: cada una es el mismo rol duplicado y limitado a su área.
-
-const permisosProduccion = armarPermisos({
-  'mis-trabajos': ['ver', 'editar'],
-  pedidos: ['ver', 'editar'],
-  produccion: ['ver', 'editar'],
-})
+// Roles de arranque. Las personas tienen uno o varios roles; los permisos viven en el rol.
+// "Producción" y "Encargado de área" no fijan un área (`areaId: null`): cada persona ve la
+// suya. Así basta un solo rol para Impresión, DTF y Láser.
 
 export const ROLES_INICIALES: Rol[] = [
   {
@@ -21,7 +16,9 @@ export const ROLES_INICIALES: Rol[] = [
       pedidos: 'todo',
       cotizaciones: 'todo',
       clientes: 'todo',
+      productos: 'todo',
       produccion: 'todo',
+      solicitudes: 'todo',
       usuarios: 'todo',
       bitacora: 'todo',
       dinero: 'todo',
@@ -34,14 +31,15 @@ export const ROLES_INICIALES: Rol[] = [
     esAdministrador: true,
   },
   {
-    id: 'rol-mostrador',
-    nombre: 'Mostrador',
+    id: 'rol-atencion',
+    nombre: 'Atención a cliente',
     descripcion: 'Clientes, cotizaciones, pedidos, punto de venta y cobros.',
     permisos: armarPermisos({
       'mis-trabajos': ['ver', 'editar', 'verMontos'],
       pedidos: ['ver', 'crear', 'editar', 'verMontos'],
       cotizaciones: ['ver', 'crear', 'editar', 'verMontos'],
       clientes: ['ver', 'crear', 'editar', 'verMontos'],
+      productos: ['ver', 'verMontos'],
       'punto-de-venta': ['ver', 'crear', 'verMontos'],
       dinero: ['ver', 'verMontos'],
     }),
@@ -62,41 +60,49 @@ export const ROLES_INICIALES: Rol[] = [
     esAdministrador: false,
   },
   {
-    id: 'rol-prod-impresion',
-    nombre: 'Producción Impresión',
-    descripcion: 'Tablero de impresión general y órdenes de trabajo, sin precios.',
-    permisos: permisosProduccion,
-    alcance: 'area',
-    areaId: 'impresion',
-    esAdministrador: false,
-  },
-  {
-    id: 'rol-prod-dtf',
-    nombre: 'Producción DTF',
-    descripcion: 'Tablero de DTF y órdenes de trabajo, sin precios.',
-    permisos: permisosProduccion,
-    alcance: 'area',
-    areaId: 'dtf',
-    esAdministrador: false,
-  },
-  {
-    id: 'rol-prod-laser',
-    nombre: 'Producción Láser',
-    descripcion: 'Tablero de láser y órdenes de trabajo, sin precios.',
-    permisos: permisosProduccion,
-    alcance: 'area',
-    areaId: 'laser',
-    esAdministrador: false,
-  },
-  {
-    id: 'rol-compras',
-    nombre: 'Compras',
-    descripcion: 'Insumos, proveedores, solicitudes y cuentas por pagar.',
+    id: 'rol-encargado',
+    nombre: 'Encargado de área',
+    descripcion: 'Organiza su área: reparte trabajos, lleva máquinas y maquila, pide insumos. Sin precios.',
     permisos: armarPermisos({
       'mis-trabajos': ['ver', 'editar'],
-      compras: 'todo',
+      pedidos: ['ver', 'editar'],
+      produccion: ['ver', 'editar'],
+      solicitudes: ['ver', 'crear'],
+      productos: ['ver'],
     }),
-    alcance: 'propios',
+    alcance: 'area',
+    areaId: null,
+    esAdministrador: false,
+  },
+  {
+    id: 'rol-produccion',
+    nombre: 'Producción',
+    descripcion: 'Tablero de su área y órdenes de trabajo, sin precios.',
+    permisos: armarPermisos({
+      'mis-trabajos': ['ver', 'editar'],
+      pedidos: ['ver', 'editar'],
+      produccion: ['ver', 'editar'],
+      solicitudes: ['ver', 'crear'],
+    }),
+    alcance: 'area',
+    areaId: null,
+    esAdministrador: false,
+  },
+  {
+    id: 'rol-contabilidad',
+    nombre: 'Contabilidad',
+    descripcion: 'Cobros, ventas y cuentas por pagar; aprueba las solicitudes de compra.',
+    permisos: armarPermisos({
+      inicio: ['ver', 'verMontos'],
+      pedidos: ['ver', 'verMontos'],
+      clientes: ['ver', 'verMontos'],
+      productos: ['ver', 'verMontos'],
+      solicitudes: 'todo',
+      dinero: 'todo',
+      compras: 'todo',
+      reportes: ['ver', 'verMontos'],
+    }),
+    alcance: 'todos',
     areaId: null,
     esAdministrador: false,
   },

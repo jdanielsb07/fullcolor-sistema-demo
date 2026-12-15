@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useRolActual, useUsuarioActual } from '@/store/demo'
-import { modulosVisibles } from '@/lib/navegacion'
+import { inicioDe, modulosVisibles } from '@/lib/navegacion'
 import { moduloPorRuta, type DefModulo } from '@/lib/modulos'
 import { cn } from '@/lib/cn'
 
@@ -23,7 +23,7 @@ export const BarraLateral = () => {
 
   return (
     <aside className="no-imprimir sticky top-0 flex h-screen w-60 shrink-0 flex-col bg-negro text-white max-lg:w-18">
-      <Link href="/" className="flex items-center gap-2.5 px-5 py-5 max-lg:justify-center max-lg:px-2.5">
+      <Link href={inicioDe(usuario, rol)} className="flex items-center gap-2.5 px-5 py-5 max-lg:justify-center max-lg:px-2.5">
         {/* Logo oficial tomado de la plantilla. Si llega una versión SVG, reemplazar public/logo.webp. */}
         <Image src="/logo.webp" alt="FullColor" width={40} height={46} priority className="shrink-0" />
         <div className="leading-none max-lg:hidden">

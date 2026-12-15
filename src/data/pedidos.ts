@@ -72,55 +72,55 @@ type DefPedido = {
 
 const DEF_ACTIVOS: DefPedido[] = [
   // 1. Recepción
-  { folio: 1201, cliente: 'c09', canal: 'whatsapp', estado: 'recepcion', items: [['stickers', 'Stickers redondos para recuerdos de bautizo', 300]], area: 'impresion', cotizo: 'u-ana', creado: 0, entrega: 6 },
-  { folio: 1202, cliente: 'c13', canal: 'mostrador', estado: 'recepcion', items: [['volantes', 'Promoción de roscas, a color por ambos lados', 2]], area: 'impresion', cotizo: 'u-luis', creado: 0, entrega: 5 },
+  { folio: 1201, cliente: 'c09', canal: 'whatsapp', estado: 'recepcion', items: [['stickers', 'Stickers redondos para recuerdos de bautizo', 300]], area: 'impresion', cotizo: 'u-jacky', creado: 0, entrega: 6 },
+  { folio: 1202, cliente: 'c13', canal: 'mostrador', estado: 'recepcion', items: [['volantes', 'Promoción de roscas, a color por ambos lados', 2]], area: 'impresion', cotizo: 'u-jose', creado: 0, entrega: 5 },
   // 2. Cotización
-  { folio: 1203, cliente: 'c04', canal: 'whatsapp', estado: 'cotizacion', items: [['lona', 'Lonas de obra 3×1 m con ojillos (4 pzs)', 12]], area: 'impresion', cotizo: 'u-ana', creado: -1, entrega: 7 },
-  { folio: 1204, cliente: 'c17', canal: 'mostrador', estado: 'cotizacion', items: [['playera2', 'Uniformes de cocina, logo al frente y espalda', 40]], area: 'dtf', cotizo: 'u-luis', creado: -1, entrega: 8 },
+  { folio: 1203, cliente: 'c04', canal: 'whatsapp', estado: 'cotizacion', items: [['lona', 'Lonas de obra 3×1 m con ojillos (4 pzs)', 12]], area: 'impresion', cotizo: 'u-jacky', creado: -1, entrega: 7 },
+  { folio: 1204, cliente: 'c17', canal: 'mostrador', estado: 'cotizacion', items: [['playera2', 'Uniformes de cocina, logo al frente y espalda', 40]], area: 'dtf', cotizo: 'u-jose', creado: -1, entrega: 8 },
   // 3. Anticipo — uno detenido sin anticipo y uno de cliente exento
   {
-    folio: 1205, cliente: 'c03', canal: 'whatsapp', estado: 'anticipo', items: [['lona', 'Lona de fachada 2×1 m', 2], ['menus', 'Menús tamaño carta laminados', 50]], area: 'impresion', cotizo: 'u-ana', creado: -4, entrega: 2,
+    folio: 1205, cliente: 'c03', canal: 'whatsapp', estado: 'anticipo', items: [['lona', 'Lona de fachada 2×1 m', 2], ['menus', 'Menús tamaño carta laminados', 50]], area: 'impresion', cotizo: 'u-jacky', creado: -4, entrega: 2,
     notas: 'Se le mandó la cotización por WhatsApp; no ha depositado el anticipo.',
   },
   {
-    folio: 1206, cliente: 'c07', canal: 'mostrador', estado: 'anticipo', items: [['termo', 'Termos de acero con logo del cliente final', 150]], area: 'laser', cotizo: 'u-luis', creado: -1, entrega: 10,
+    folio: 1206, cliente: 'c07', canal: 'mostrador', estado: 'anticipo', items: [['termo', 'Termos de acero con logo del cliente final', 150]], area: 'laser', cotizo: 'u-jose', creado: -1, entrega: 10,
     notas: 'Cliente preferente: exento de anticipo, puede pasar directo.',
   },
   // 4. Archivos / diseño — uno regresó porque el cliente pidió correcciones
   {
-    folio: 1207, cliente: 'c01', canal: 'whatsapp', estado: 'archivos', items: [['playera', 'Playeras para reto de 30 días, diseño nuevo', 60]], area: 'dtf', cotizo: 'u-ana', creado: -6, entrega: 4,
+    folio: 1207, cliente: 'c01', canal: 'whatsapp', estado: 'archivos', items: [['playera', 'Playeras para reto de 30 días, diseño nuevo', 60]], area: 'dtf', cotizo: 'u-jacky', creado: -6, entrega: 4,
     tipoArchivos: 'diseno-completo', rechazos: 1, notas: 'El cliente pidió cambiar la tipografía y el color del logo.',
   },
-  { folio: 1208, cliente: 'c16', canal: 'mostrador', estado: 'archivos', items: [['lona', 'Lona para festival de fin de año 3×2 m', 6], ['volantes', 'Volantes del festival', 1]], area: 'impresion', cotizo: 'u-luis', creado: -2, entrega: 6, tipoArchivos: 'diseno-completo' },
-  { folio: 1209, cliente: 'c11', canal: 'whatsapp', estado: 'archivos', items: [['tarjetas', 'Tarjetas de 3 doctoras (1,000 c/u), archivo del cliente', 3]], area: 'impresion', cotizo: 'u-ana', creado: -1, entrega: 3, tipoArchivos: 'solo-preparacion' },
+  { folio: 1208, cliente: 'c16', canal: 'mostrador', estado: 'archivos', items: [['lona', 'Lona para festival de fin de año 3×2 m', 6], ['volantes', 'Volantes del festival', 1]], area: 'impresion', cotizo: 'u-jose', creado: -2, entrega: 6, tipoArchivos: 'diseno-completo' },
+  { folio: 1209, cliente: 'c11', canal: 'whatsapp', estado: 'archivos', items: [['tarjetas', 'Tarjetas de 3 doctoras (1,000 c/u), archivo del cliente', 3]], area: 'impresion', cotizo: 'u-jacky', creado: -1, entrega: 3, tipoArchivos: 'solo-preparacion' },
   // 5. Aprobación
-  { folio: 1210, cliente: 'c08', canal: 'whatsapp', estado: 'aprobacion', items: [['gorra', 'Gorras de generación 2027', 80]], area: 'dtf', cotizo: 'u-luis', creado: -3, entrega: 5, tipoArchivos: 'diseno-completo' },
-  { folio: 1211, cliente: 'c18', canal: 'mostrador', estado: 'aprobacion', items: [['vinil', 'Vinil microperforado para ventanal de oficina', 4.5]], area: 'impresion', cotizo: 'u-ana', creado: -2, entrega: 4, tipoArchivos: 'solo-preparacion' },
+  { folio: 1210, cliente: 'c08', canal: 'whatsapp', estado: 'aprobacion', items: [['gorra', 'Gorras de generación 2027', 80]], area: 'dtf', cotizo: 'u-jose', creado: -3, entrega: 5, tipoArchivos: 'diseno-completo' },
+  { folio: 1211, cliente: 'c18', canal: 'mostrador', estado: 'aprobacion', items: [['vinil', 'Vinil microperforado para ventanal de oficina', 4.5]], area: 'impresion', cotizo: 'u-jacky', creado: -2, entrega: 4, tipoArchivos: 'solo-preparacion' },
   // 6. Producción — uno atrasado, uno asignado al área completa, uno para hoy
   {
-    folio: 1212, cliente: 'c05', canal: 'whatsapp', estado: 'produccion', items: [['lona', 'Lona de menú 4×2 m', 8], ['vinil', 'Viniles de precios para pizarrón', 2]], area: 'impresion', responsable: 'u-jorge', cotizo: 'u-ana', creado: -7, entrega: -2,
+    folio: 1212, cliente: 'c05', canal: 'whatsapp', estado: 'produccion', items: [['lona', 'Lona de menú 4×2 m', 8], ['vinil', 'Viniles de precios para pizarrón', 2]], area: 'impresion', responsable: 'u-javier', cotizo: 'u-jacky', creado: -7, entrega: -2,
     notas: 'Se atrasó porque el plotter de corte entró a mantenimiento.',
   },
-  { folio: 1213, cliente: 'c02', canal: 'mostrador', estado: 'produccion', items: [['placa', 'Reconocimientos a docentes, grabado en madera', 30]], area: 'laser', responsable: 'u-fernando', cotizo: 'u-luis', creado: -5, entrega: 2, tipoArchivos: 'diseno-completo' },
-  { folio: 1214, cliente: 'c12', canal: 'whatsapp', estado: 'produccion', items: [['gorra', 'Gorras para activación de marca', 200]], area: 'dtf', responsable: null, cotizo: 'u-luis', creado: -4, entrega: 3, tipoArchivos: 'solo-preparacion' },
-  { folio: 1215, cliente: 'c10', canal: 'whatsapp', estado: 'produccion', items: [['playera', 'Playeras de staff', 25]], area: 'dtf', responsable: 'u-daniela', cotizo: 'u-ana', creado: -3, entrega: 1 },
-  { folio: 1216, cliente: 'c04', canal: 'mostrador', estado: 'produccion', items: [['mdf', 'Señalética de seguridad para obra', 20]], area: 'laser', responsable: null, cotizo: 'u-ana', creado: -3, entrega: 5, tipoArchivos: 'diseno-completo' },
-  { folio: 1217, cliente: 'c15', canal: 'mostrador', estado: 'produccion', items: [['volantes', 'Volantes de rutas y horarios', 5], ['tarjetas', 'Tarjetas de presentación de choferes', 2]], area: 'impresion', responsable: 'u-carlos', cotizo: 'u-luis', creado: -4, entrega: 0, tipoArchivos: 'solo-preparacion' },
+  { folio: 1213, cliente: 'c02', canal: 'mostrador', estado: 'produccion', items: [['placa', 'Reconocimientos a docentes, grabado en madera', 30]], area: 'laser', responsable: 'u-daniel', cotizo: 'u-jose', creado: -5, entrega: 2, tipoArchivos: 'diseno-completo' },
+  { folio: 1214, cliente: 'c12', canal: 'whatsapp', estado: 'produccion', items: [['gorra', 'Gorras para activación de marca', 200]], area: 'dtf', responsable: null, cotizo: 'u-jose', creado: -4, entrega: 3, tipoArchivos: 'solo-preparacion' },
+  { folio: 1215, cliente: 'c10', canal: 'whatsapp', estado: 'produccion', items: [['playera', 'Playeras de staff', 25]], area: 'dtf', responsable: 'u-salvador', cotizo: 'u-jacky', creado: -3, entrega: 1 },
+  { folio: 1216, cliente: 'c04', canal: 'mostrador', estado: 'produccion', items: [['mdf', 'Señalética de seguridad para obra', 20]], area: 'laser', responsable: null, cotizo: 'u-jacky', creado: -3, entrega: 5, tipoArchivos: 'diseno-completo' },
+  { folio: 1217, cliente: 'c15', canal: 'mostrador', estado: 'produccion', items: [['volantes', 'Volantes de rutas y horarios', 5], ['tarjetas', 'Tarjetas de presentación de choferes', 2]], area: 'impresion', responsable: 'u-samuel', cotizo: 'u-jose', creado: -4, entrega: 0, tipoArchivos: 'solo-preparacion' },
   {
-    folio: 1223, cliente: 'c07', canal: 'whatsapp', estado: 'produccion', items: [['tarjetas', 'Tarjetas en offset para cliente final (maquila)', 10]], area: 'impresion', responsable: 'u-jorge', cotizo: 'u-luis', creado: -3, entrega: 6, tipoArchivos: 'solo-preparacion',
+    folio: 1223, cliente: 'c07', canal: 'whatsapp', estado: 'produccion', items: [['tarjetas', 'Tarjetas en offset para cliente final (maquila)', 10]], area: 'impresion', responsable: 'u-javier', cotizo: 'u-jose', creado: -3, entrega: 6, tipoArchivos: 'solo-preparacion',
     notas: 'Se imprime en offset con proveedor externo (maquila).',
   },
   // 7. Empaque
-  { folio: 1218, cliente: 'c06', canal: 'mostrador', estado: 'empaque', items: [['stickers', 'Stickers de logo para vasos', 1000], ['bolsas', 'Bolsas ecológicas con logo', 100]], area: 'impresion', responsable: 'u-jorge', cotizo: 'u-ana', creado: -6, entrega: 0, tipoArchivos: 'solo-preparacion' },
+  { folio: 1218, cliente: 'c06', canal: 'mostrador', estado: 'empaque', items: [['stickers', 'Stickers de logo para vasos', 1000], ['bolsas', 'Bolsas ecológicas con logo', 100]], area: 'impresion', responsable: 'u-javier', cotizo: 'u-jacky', creado: -6, entrega: 0, tipoArchivos: 'solo-preparacion' },
   // 8. Aviso al cliente
-  { folio: 1219, cliente: 'c17', canal: 'whatsapp', estado: 'aviso', items: [['acrilico', 'Displays de mesa con código QR del menú', 10]], area: 'laser', cotizo: 'u-ana', creado: -7, entrega: 0, tipoArchivos: 'diseno-completo' },
+  { folio: 1219, cliente: 'c17', canal: 'whatsapp', estado: 'aviso', items: [['acrilico', 'Displays de mesa con código QR del menú', 10]], area: 'laser', cotizo: 'u-jacky', creado: -7, entrega: 0, tipoArchivos: 'diseno-completo' },
   // 9. Entrega y liquidación
-  { folio: 1220, cliente: 'c14', canal: 'mostrador', estado: 'entrega', items: [['termo', 'Termos grabados con nombre (regalo)', 2]], area: 'laser', cotizo: 'u-luis', creado: -5, entrega: 0, tipoArchivos: 'solo-preparacion' },
-  { folio: 1221, cliente: 'c01', canal: 'whatsapp', estado: 'entrega', items: [['lona', 'Lona de promoción de inscripciones 2×1 m', 2]], area: 'impresion', cotizo: 'u-ana', creado: -8, entrega: -1, tipoArchivos: 'diseno-completo' },
+  { folio: 1220, cliente: 'c14', canal: 'mostrador', estado: 'entrega', items: [['termo', 'Termos grabados con nombre (regalo)', 2]], area: 'laser', cotizo: 'u-jose', creado: -5, entrega: 0, tipoArchivos: 'solo-preparacion' },
+  { folio: 1221, cliente: 'c01', canal: 'whatsapp', estado: 'entrega', items: [['lona', 'Lona de promoción de inscripciones 2×1 m', 2]], area: 'impresion', cotizo: 'u-jacky', creado: -8, entrega: -1, tipoArchivos: 'diseno-completo' },
   // Estado aparte: En investigación
   {
-    folio: 1222, cliente: 'c12', canal: 'whatsapp', estado: 'investigacion', items: [['plumas', 'Plumas metálicas con estuche de piel grabado', 300]], area: 'laser', cotizo: 'u-luis', creado: -2, entrega: 15, fechaRespuesta: 2,
-    notas: 'No manejamos el estuche de piel. Luis está buscando proveedor; el cliente no tiene prisa.',
+    folio: 1222, cliente: 'c12', canal: 'whatsapp', estado: 'investigacion', items: [['plumas', 'Plumas metálicas con estuche de piel grabado', 300]], area: 'laser', cotizo: 'u-jose', creado: -2, entrega: 15, fechaRespuesta: 2,
+    notas: 'No manejamos el estuche de piel. José está buscando proveedor; el cliente no tiene prisa.',
   },
 ]
 
@@ -133,9 +133,9 @@ const yaPaso = (estado: EstadoPedido, paso: EstadoPedido) =>
   estado !== 'investigacion' && indicePaso(estado) > indicePaso(paso)
 
 const RESPONSABLE_POR_AREA: Record<string, string> = {
-  impresion: 'u-jorge',
-  dtf: 'u-daniela',
-  laser: 'u-fernando',
+  impresion: 'u-javier',
+  dtf: 'u-salvador',
+  laser: 'u-daniel',
 }
 
 const responsablePorDefecto = (def: DefPedido): string | null => {
@@ -143,7 +143,7 @@ const responsablePorDefecto = (def: DefPedido): string | null => {
   switch (def.estado) {
     case 'archivos':
     case 'aprobacion':
-      return 'u-mariana'
+      return 'u-jacky'
     case 'produccion':
     case 'empaque':
       return RESPONSABLE_POR_AREA[def.area] ?? null
@@ -241,11 +241,11 @@ const armarPedido = (def: DefPedido, ctx: Contexto): { pedido: Pedido; eventos: 
   const tipoArchivos = def.tipoArchivos ?? 'solo-preparacion'
   if (yaPaso(def.estado, 'anticipo')) {
     const detalle = tipoArchivos === 'diseno-completo' ? 'diseño completo' : 'solo preparación de archivo'
-    eventos.push(evento(t[3]!, mostrador, `asignó archivos a Mariana Ruiz (${detalle})`, ref))
+    eventos.push(evento(t[3]!, mostrador, `pasó a Archivos (${detalle})`, ref))
   }
 
   if (def.rechazos) {
-    eventos.push(evento(t[4]!, 'u-mariana', 'envió la propuesta de diseño al cliente', ref))
+    eventos.push(evento(t[4]!, 'u-jacky', 'envió la propuesta de diseño al cliente', ref))
     eventos.push(evento(t[5]!, mostrador, 'registró que el cliente pidió correcciones: regresó a Archivos', ref))
   }
 
@@ -263,7 +263,7 @@ const armarPedido = (def: DefPedido, ctx: Contexto): { pedido: Pedido; eventos: 
   }
 
   if (yaPaso(def.estado, 'produccion') || def.estado === 'produccion') {
-    eventos.push(evento(t[6]!, 'u-mariana', `envió a producción (${def.area === 'impresion' ? 'Impresión general' : def.area === 'dtf' ? 'DTF' : 'Láser'})`, ref))
+    eventos.push(evento(t[6]!, 'u-jacky', `envió a producción (${def.area === 'impresion' ? 'Impresión general' : def.area === 'dtf' ? 'DTF' : 'Láser'})`, ref))
   }
   if (yaPaso(def.estado, 'produccion')) {
     eventos.push(evento(t[7]!, RESPONSABLE_POR_AREA[def.area] ?? mostrador, 'terminó producción y pasó a Empaque', ref))
@@ -368,14 +368,14 @@ const crearHistorial = (ctx: Contexto) => {
         items: [{ id: `${folio}-1`, producto: P[clave].nombre, descripcion: P[clave].nombre, cantidad, precioUnitario }],
         total,
         pagos: [
-          ...(anticipo > 0 ? [{ id: `${id}-ant`, tipo: 'anticipo' as const, monto: anticipo, fecha: relativa(ctx.hoy, diasAtras - 5), usuarioId: 'u-ana' }] : []),
-          { id: `${id}-liq`, tipo: 'liquidacion', monto: redondear(total - anticipo), fecha: cierre, usuarioId: 'u-luis' },
+          ...(anticipo > 0 ? [{ id: `${id}-ant`, tipo: 'anticipo' as const, monto: anticipo, fecha: relativa(ctx.hoy, diasAtras - 5), usuarioId: 'u-jacky' }] : []),
+          { id: `${id}-liq`, tipo: 'liquidacion', monto: redondear(total - anticipo), fecha: cierre, usuarioId: 'u-jose' },
         ],
         areaId: P[clave].area,
         responsableId: null,
-        cotizadoPorId: azar() > 0.5 ? 'u-ana' : 'u-luis',
+        cotizadoPorId: azar() > 0.5 ? 'u-jacky' : 'u-jose',
         tipoArchivos: 'solo-preparacion',
-        aprobacion: { tipo: 'captura', url: '/evidencias/aprobacion-whatsapp.svg', fecha: relativa(ctx.hoy, diasAtras - 3), usuarioId: 'u-ana' },
+        aprobacion: { tipo: 'captura', url: '/evidencias/aprobacion-whatsapp.svg', fecha: relativa(ctx.hoy, diasAtras - 3), usuarioId: 'u-jacky' },
         rechazos: 0,
         fechaCreacion: relativa(ctx.hoy, diasAtras - 6),
         fechaEntrega: relativa(ctx.hoy, diasAtras, 17),
@@ -402,15 +402,15 @@ export const crearPedidos = (ctx: Contexto) => {
     {
       id: `e-${++contadorEventos}`,
       fecha: relativa(ctx.hoy, -20, 9, 5),
-      usuarioId: 'u-roberto',
+      usuarioId: 'u-jose',
       tipo: 'rol',
-      descripcion: 'creó el rol "Producción Láser" duplicando "Producción DTF" y lo limitó al área de Láser',
-      referencia: { tipo: 'rol', id: 'rol-prod-laser', etiqueta: 'Producción Láser' },
+      descripcion: 'dio a Jacky un segundo rol: "Diseño", además de "Atención a cliente"',
+      referencia: { tipo: 'usuario', id: 'u-jacky', etiqueta: 'Jacky' },
     },
     {
       id: `e-${++contadorEventos}`,
       fecha: relativa(ctx.hoy, -12, 16, 30),
-      usuarioId: 'u-roberto',
+      usuarioId: 'u-jose',
       tipo: 'cliente',
       descripcion: 'dio condición especial a Transportes Bajío Occidente: sin anticipo, paga a 15 días',
       referencia: { tipo: 'cliente', id: 'c15', etiqueta: 'Transportes Bajío Occidente' },
@@ -418,7 +418,7 @@ export const crearPedidos = (ctx: Contexto) => {
     {
       id: `e-${++contadorEventos}`,
       fecha: relativa(ctx.hoy, -2, 10, 20),
-      usuarioId: 'u-patricia',
+      usuarioId: 'u-samuel',
       tipo: 'produccion',
       descripcion: 'envió a maquila externa las tarjetas en offset (Litografía del Valle)',
       referencia: { tipo: 'pedido', id: 'p-1223', etiqueta: 'FC-1223' },

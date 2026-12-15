@@ -1,7 +1,9 @@
 import type { Area, Maquina, TrabajoMaquila } from './area'
 import type { EventoBitacora } from './bitacora'
 import type { Cliente, ConfigNiveles } from './cliente'
+import type { SolicitudCompra } from './compras'
 import type { Pedido } from './pedido'
+import type { ProductoCatalogo } from './producto'
 import type { Rol } from './permisos'
 import type { Usuario } from './usuario'
 
@@ -19,4 +21,6 @@ export type DatosDemo = {
   pedidos: Pedido[]
   bitacora: EventoBitacora[]
   niveles: ConfigNiveles
+  solicitudes: SolicitudCompra[]
+  productos: ProductoCatalogo[]
 }

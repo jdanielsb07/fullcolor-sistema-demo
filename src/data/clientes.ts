@@ -26,7 +26,7 @@ const BASE: Base[] = [
   { id: 'c14', nombre: 'Miguel Ángel Ortega', tipo: 'particular', contacto: 'Miguel Ángel Ortega', telefono: '33 1234 5514', correo: 'maortega@ejemplo.com', nivel: 'general', meses: 0 },
   {
     id: 'c15', nombre: 'Transportes Bajío Occidente', tipo: 'empresa', contacto: 'Lic. Raúl Ibarra', telefono: '33 1234 5515', correo: 'ribarra@tbo.ejemplo.com', nivel: 'frecuente', meses: 26,
-    excepciones: { descuento: null, anticipo: 0, nota: 'Paga a 15 días con orden de compra; autorizado por Roberto.' },
+    excepciones: { descuento: null, anticipo: 0, nota: 'Paga a 15 días con orden de compra; autorizado por José.' },
   },
   { id: 'c16', nombre: 'Escuela de Danza Arabesque', tipo: 'escuela', contacto: 'Valeria Soto', telefono: '33 1234 5516', correo: 'arabesque@ejemplo.com', nivel: 'general', meses: 6 },
   { id: 'c17', nombre: 'Hamburguesas Bros', tipo: 'restaurante', contacto: 'Diego Lara', telefono: '33 1234 5517', correo: 'diego@hbros.ejemplo.com', nivel: 'frecuente', meses: 12 },

@@ -1,4 +1,4 @@
-import type { ConfigNiveles } from '@/types'
+import type { ConfigNiveles, NivelCliente } from '@/types'
 
 // Beneficios por nivel de cliente. PROVISIONALES: el negocio todavía no los define.
 // Se copian al store para poder cambiarlos desde la demo sin tocar código.
@@ -22,3 +22,12 @@ export const NIVELES_INICIALES: ConfigNiveles = {
     anticipo: 0,
   },
 }
+
+/**
+ * Reglas para SUGERIR un cambio de nivel. El sistema solo sugiere; decide el administrador.
+ * "Si un cliente de `desde` hizo al menos `pedidos` en los últimos `dias`, sugerir `hacia`."
+ */
+export const REGLAS_SUGERENCIA: { desde: NivelCliente; hacia: NivelCliente; pedidos: number; dias: number }[] = [
+  { desde: 'general', hacia: 'frecuente', pedidos: 6, dias: 90 },
+  { desde: 'frecuente', hacia: 'preferente', pedidos: 12, dias: 90 },
+]

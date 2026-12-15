@@ -6,6 +6,7 @@ import { Check, ChevronDown, RotateCcw } from 'lucide-react'
 import { useDemo, useUsuarioActual } from '@/store/demo'
 import { USUARIOS_DESTACADOS } from '@/data'
 import { inicioDe } from '@/lib/navegacion'
+import { nombreRoles, rolEfectivo } from '@/lib/permisos'
 import { useClickFuera } from '@/hooks/useClickFuera'
 import { Avatar } from '@/components/ui/Avatar'
 import { Modal } from '@/components/ui/Modal'
@@ -30,7 +31,6 @@ export const SelectorUsuario = () => {
   const cerrar = useCallback(() => setAbierto(false), [])
   useClickFuera(ref, abierto, cerrar)
 
-  const rolDe = (rolId: string) => roles.find((r) => r.id === rolId)
   const destacados = USUARIOS_DESTACADOS.map((id) => usuarios.find((u) => u.id === id)).filter((u) => u !== undefined)
   const otros = usuarios.filter((u) => !USUARIOS_DESTACADOS.includes(u.id))
 
@@ -39,9 +39,9 @@ export const SelectorUsuario = () => {
     if (!nuevo) return
     cambiarUsuario(id)
     setAbierto(false)
-    router.push(inicioDe(nuevo, rolDe(nuevo.rolId)))
+    router.push(inicioDe(nuevo, rolEfectivo(nuevo, roles)))
     if (id !== usuario.id) {
-      mostrarAviso({ tipo: 'info', titulo: `Ahora estás como ${nuevo.nombre}`, mensaje: `Rol: ${rolDe(nuevo.rolId)?.nombre ?? '—'}` })
+      mostrarAviso({ tipo: 'info', titulo: `Ahora estás como ${nuevo.nombre}`, mensaje: `Rol: ${nombreRoles(nuevo, roles)}` })
     }
   }
 
@@ -55,7 +55,7 @@ export const SelectorUsuario = () => {
         <Avatar nombre={u.nombre} tamano="sm" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{u.nombre}</span>
-          <span className="block truncate text-xs text-texto-suave">{rolDe(u.rolId)?.nombre}</span>
+          <span className="block truncate text-xs text-texto-suave">{nombreRoles(u, roles)}</span>
         </span>
         {u.id === usuario.id && <Check className="size-4 text-azul" />}
       </button>
@@ -74,7 +74,7 @@ export const SelectorUsuario = () => {
         <Avatar nombre={usuario.nombre} tamano="sm" />
         <span className="text-left leading-tight max-md:hidden">
           <span className="block text-sm font-semibold">{usuario.nombre}</span>
-          <span className="block text-xs text-texto-suave">{rolDe(usuario.rolId)?.nombre}</span>
+          <span className="block text-xs text-texto-suave">{nombreRoles(usuario, roles)}</span>
         </span>
         <ChevronDown className="size-4 text-texto-tenue" />
       </button>

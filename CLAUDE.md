@@ -20,7 +20,7 @@ src/
   components/
     ui/            # Piezas genéricas: Boton, Insignia, Avatar, Modal, Tarjeta, EstadoVacio…
     layout/        # Marco, BarraLateral, BarraSuperior, SelectorUsuario, Campana, ProveedorDemo
-    <modulo>/      # Componentes propios de un módulo (pedidos/, clientes/, …)
+    <modulo>/      # Componentes propios de un módulo (pedidos/, clientes/, cotizaciones/, roles/, …)
   data/            # Datos de ejemplo. `crearDatosDemo()` arma todo con fechas relativas a hoy.
   types/           # Tipos del dominio. `DatosDemo` = la forma que tendría la base de datos.
   store/           # Store de Zustand: guarda y aplica cambios. NO contiene reglas de negocio.
@@ -30,12 +30,14 @@ src/
 
 ## Reglas
 
-- **Reglas de negocio solo en `lib/`**: permisos (`puede`, `pedidoVisiblePara`), flujo (`PASOS_FLUJO`, `siguienteEstado`), precios por nivel (`condicionesCliente`, `saldoPedido`…). Los componentes las llaman, nunca las reescriben.
+- **Reglas de negocio solo en `lib/`**: permisos (`puede`, `pedidoVisiblePara`, `esTrabajoDe`), flujo y candados (`PASOS_FLUJO`, `validarCambioEstado`), precios (`condicionesCliente`, `saldoPedido`, `calcularLinea`)… Los componentes las llaman, nunca las reescriben.
+- **Acciones sobre pedidos** siempre con `useAccionesPedido()` (components/pedidos): ahí se juntan candado + store + bitácora.
+- **Varios roles por persona** (`usuario.rolIds`): nunca buscar "el rol" a mano; usar `useRolActual()` o `rolEfectivo(usuario, roles)`, que los combina.
 - **Permisos en todas las pantallas**: usar `usePuede()` (store/permisos.ts) o `puede()`. Si un rol no tiene `verMontos`, **no debe aparecer ningún monto**.
 - **Alcance de pedidos por rol**: `todos`, `area` o `propios`. Filtrar siempre con `pedidoVisiblePara`.
 - **Bitácora**: toda acción que cambie datos llama a `registrarEvento` del store.
 - **Formatos** (`lib/formato.ts`): moneda `$1,250.00`, fecha `14 dic 2026`, fecha y hora `14 dic 11:40`. No usar `toLocaleString` suelto en componentes.
-- **Datos ficticios**: nunca usar clientes ni empleados reales.
+- **Datos ficticios**: nunca usar clientes reales. Las personas del equipo van solo con nombre de pila (lista dada por Daniel en `data/usuarios.ts`).
 - **Constantes de contenido** (listas, menús, configuración) fuera de los componentes: en `data/` o `lib/`.
 - Si cambia la forma de `DatosDemo`, subir `version` en `store/demo.ts` para que los navegadores con datos viejos se reinicien solos.
 
@@ -54,8 +56,8 @@ src/
 ## Comandos
 
 ```bash
-pnpm dev        # desarrollo en http://localhost:3000
-pnpm lint
-pnpm typecheck
-pnpm build
+npm run dev     # desarrollo en http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build
 ```

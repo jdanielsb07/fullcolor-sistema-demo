@@ -7,6 +7,8 @@ import {
   History,
   LayoutDashboard,
   ListChecks,
+  Package,
+  PackagePlus,
   ShoppingCart,
   Store,
   Users,
@@ -33,7 +35,9 @@ export const MODULOS: DefModulo[] = [
   { id: 'pedidos', nombre: 'Pedidos', ruta: '/pedidos', icono: ClipboardList, grupo: 'operacion' },
   { id: 'cotizaciones', nombre: 'Nueva cotización', ruta: '/cotizaciones/nueva', icono: FileText, grupo: 'operacion' },
   { id: 'clientes', nombre: 'Clientes', ruta: '/clientes', icono: Users, grupo: 'operacion' },
+  { id: 'productos', nombre: 'Productos', ruta: '/productos', icono: Package, grupo: 'operacion' },
   { id: 'produccion', nombre: 'Producción', ruta: '/produccion', icono: Factory, grupo: 'operacion' },
+  { id: 'solicitudes', nombre: 'Solicitudes de compra', ruta: '/solicitudes', icono: PackagePlus, grupo: 'operacion' },
   { id: 'usuarios', nombre: 'Usuarios y roles', ruta: '/roles', icono: UserCog, grupo: 'administracion' },
   { id: 'bitacora', nombre: 'Bitácora', ruta: '/bitacora', icono: History, grupo: 'administracion' },
   {

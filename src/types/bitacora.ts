@@ -1,4 +1,4 @@
-export type TipoEvento = 'pedido' | 'cliente' | 'rol' | 'usuario' | 'produccion' | 'sistema'
+export type TipoEvento = 'pedido' | 'cliente' | 'rol' | 'usuario' | 'produccion' | 'compras' | 'producto' | 'sistema'
 
 export type EventoBitacora = {
   id: string
@@ -8,5 +8,5 @@ export type EventoBitacora = {
   /** Texto legible: "registró anticipo de $500.00". */
   descripcion: string
   /** Pedido, cliente o rol relacionado, para enlazar desde la bitácora. */
-  referencia: { tipo: 'pedido' | 'cliente' | 'rol' | 'usuario'; id: string; etiqueta: string } | null
+  referencia: { tipo: 'pedido' | 'cliente' | 'rol' | 'usuario' | 'producto'; id: string; etiqueta: string } | null
 }

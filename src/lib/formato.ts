@@ -43,3 +43,6 @@ export const iniciales = (nombre: string) =>
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('')
+
+/** Para roles sin permiso de ver montos: "registró anticipo de $500.00" → "registró anticipo de $ •••". */
+export const ocultarMontos = (texto: string) => texto.replace(/\$\s?[\d,]+(\.\d{1,2})?/g, '$ •••')

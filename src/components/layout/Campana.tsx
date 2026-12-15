@@ -5,16 +5,15 @@ import Link from 'next/link'
 import { Bell, Clock, Lock, Truck } from 'lucide-react'
 import { useDemo, useRolActual, useUsuarioActual } from '@/store/demo'
 import { useClickFuera } from '@/hooks/useClickFuera'
-import { diasHasta, esHoy } from '@/lib/fechas'
 import { pedidoVisiblePara } from '@/lib/permisos'
-import { anticipoRegistrado } from '@/lib/precios'
+import { esAtrasado, esperaAnticipo, seEntregaHoy } from '@/lib/panel'
 import { cn } from '@/lib/cn'
 
 /** Campana de avisos: atrasados, detenidos por anticipo y entregas de hoy. */
 export const Campana = () => {
   const usuario = useUsuarioActual()
   const rol = useRolActual()
-  const pedidos = useDemo((s) => s.datos.pedidos)
+  const { pedidos, clientes, niveles } = useDemo((s) => s.datos)
   const [abierto, setAbierto] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const cerrar = useCallback(() => setAbierto(false), [])
@@ -24,13 +23,13 @@ export const Campana = () => {
 
   const avisos = [
     ...activos
-      .filter((p) => p.estado !== 'investigacion' && diasHasta(p.fechaEntrega) < 0)
+      .filter(esAtrasado)
       .map((p) => ({ id: `${p.id}-a`, pedidoId: p.id, icono: Clock, tono: 'text-peligro', texto: `${p.folio} va atrasado` })),
     ...activos
-      .filter((p) => p.estado === 'anticipo' && anticipoRegistrado(p) === 0 && diasHasta(p.fechaCreacion) <= -2)
+      .filter((p) => esperaAnticipo(p, clientes, niveles))
       .map((p) => ({ id: `${p.id}-b`, pedidoId: p.id, icono: Lock, tono: 'text-alerta', texto: `${p.folio} sigue sin anticipo` })),
     ...activos
-      .filter((p) => p.estado !== 'investigacion' && esHoy(p.fechaEntrega))
+      .filter(seEntregaHoy)
       .map((p) => ({ id: `${p.id}-c`, pedidoId: p.id, icono: Truck, tono: 'text-azul', texto: `${p.folio} se entrega hoy` })),
   ]
 
